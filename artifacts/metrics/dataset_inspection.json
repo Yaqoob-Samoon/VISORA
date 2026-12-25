@@ -1,0 +1,21 @@
+{
+    "dataset": "ljnlonoljpiljm/places365-256px",
+    "revision": "2bcb4953a4cd2081ace0c81c97081891551128a2",
+    "filename": "data/train-00000-of-00039.parquet",
+    "total_images": 46243,
+    "unique_classes": 10,
+    "file_size_mb": 590.21,
+    "download_seconds": 350.99,
+    "class_distribution": {
+        "0": 5000,
+        "1": 5000,
+        "2": 5000,
+        "3": 5000,
+        "4": 5000,
+        "5": 5000,
+        "6": 5000,
+        "7": 5000,
+        "8": 5000,
+        "9": 1243
+    }
+}

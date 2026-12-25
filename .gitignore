@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets
+data/raw/
+data/processed/
+
+# ML models and embeddings
+artifacts/models/
+artifacts/embeddings/
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+*.safetensors
+*.npy
+*.npz
+
+# Uploaded videos and thumbnails
+storage/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Logs and cache
+*.log
+.cache/
+logs/
+
+# Temporary ML processing reports
+artifacts/metrics/download_progress.json
+artifacts/metrics/extraction_progress.json
+
+# Preliminary analysis reports
+artifacts/metrics/*_partial.*
+artifacts/plots/*_partial.*
+
+# Temporary files
+*.tmp
+*.part
+
+# Dataset cache
+.huggingface/
