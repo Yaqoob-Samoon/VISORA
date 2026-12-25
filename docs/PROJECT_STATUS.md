@@ -180,3 +180,78 @@ Frontend implementation is unverified.
 Next milestone:
 Prepare global duplicate analysis, embedding consolidation
 and dataset splitting pipeline while extraction continues.
+
+## Progress Update — 26 December 2026, 00:16 PKT
+
+### Phase 4 — Dataset Engineering
+
+Implemented and tested on partial dataset:
+
+- Global exact duplicate audit
+- Conflicting label identification
+- Clean dataset manifest generation
+- Memory-mapped embedding consolidation
+- Stratified dataset splitting
+- Exact duplicate leakage checks
+
+### Preliminary Cleaning Results
+
+Source images: 231,215
+Redundant copies removed: 70
+Conflicting samples quarantined: 420
+Clean samples: 230,725
+Retention: 99.78808%
+Represented classes: 47
+
+### Preliminary Consolidation
+
+Feature shape: (230725, 512)
+Feature precision: float32
+Labels: int16
+Storage: 0.4405 GiB
+Memory mapping: Enabled
+
+### Preliminary Splitting
+
+Training: 184,580
+Validation: 23,072
+Testing: 23,073
+Random seed: 42
+Index overlap: 0
+Exact hash overlap: 0
+Missing samples: 0
+
+### Additional Implemented Scripts
+
+ml/preprocessing/audit_duplicates.py
+ml/preprocessing/create_clean_manifest.py
+ml/preprocessing/consolidate_embeddings.py
+ml/preprocessing/create_splits.py
+
+### Important
+
+All Phase 4 results are preliminary.
+Do not train final models on partial artifacts.
+
+After completing all 39 shards, regenerate:
+
+1. Final EDA
+2. Final embedding quality report
+3. Global duplicate audit
+4. Final clean manifest
+5. Final consolidation
+6. Final stratified splits
+7. Independent split validation
+
+### Pending Development
+
+- Independent split verification
+- Logistic Regression using SGD
+- Linear SVM using SGD
+- Custom PyTorch MLP
+- Model evaluation and comparison
+- Automated master training pipeline
+- FastAPI backend
+- React frontend
+
+Classifier training has not started.
