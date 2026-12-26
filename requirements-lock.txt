@@ -112,6 +112,7 @@ rfc3987-syntax==1.1.0
 rich==15.0.0
 rpds-py==2026.9.1
 safetensors==0.8.0
+scenedetect==0.7.4
 scikit-learn==1.9.1
 scipy==1.17.1
 seaborn==0.13.2

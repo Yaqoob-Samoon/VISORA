@@ -13,3 +13,4 @@ tqdm
 jupyter
 ipykernel
 datasets
+scenedetect==0.7.4
