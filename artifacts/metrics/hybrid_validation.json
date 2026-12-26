@@ -1,0 +1,85 @@
+{
+  "encoder": "openai/clip-vit-base-patch32",
+  "split": "validation",
+  "samples": 178009,
+  "classes": 365,
+  "selection_metric": "macro_f1",
+  "templates": [
+    "A photo of {scene}.",
+    "A photograph showing {scene}.",
+    "A view of {scene}.",
+    "A picture of {scene}.",
+    "A realistic photo of {scene}.",
+    "A scene showing {scene}.",
+    "A wide view of {scene}.",
+    "A place described as {scene}."
+  ],
+  "clip_logit_scale": 100.00000762939453,
+  "results": [
+    {
+      "mlp_weight": 0.5,
+      "logistic_weight": 0.5,
+      "clip_weight": 0.0,
+      "accuracy": 0.5580560533456174,
+      "top5": 0.8598160767152223,
+      "macro_f1": 0.5494151274598567,
+      "weighted_f1": 0.5500160011128146
+    },
+    {
+      "mlp_weight": 0.475,
+      "logistic_weight": 0.475,
+      "clip_weight": 0.05,
+      "accuracy": 0.5579605525563314,
+      "top5": 0.8598385474891719,
+      "macro_f1": 0.5492086860419904,
+      "weighted_f1": 0.5498004530660413
+    },
+    {
+      "mlp_weight": 0.45,
+      "logistic_weight": 0.45,
+      "clip_weight": 0.1,
+      "accuracy": 0.5576178732535996,
+      "top5": 0.8584060356498828,
+      "macro_f1": 0.5486695896819245,
+      "weighted_f1": 0.5492847417057469
+    },
+    {
+      "mlp_weight": 0.4,
+      "logistic_weight": 0.4,
+      "clip_weight": 0.2,
+      "accuracy": 0.555696622080906,
+      "top5": 0.8546590340937817,
+      "macro_f1": 0.5464165928525725,
+      "weighted_f1": 0.5470337988323484
+    },
+    {
+      "mlp_weight": 0.35,
+      "logistic_weight": 0.35,
+      "clip_weight": 0.3,
+      "accuracy": 0.5520001797661916,
+      "top5": 0.8497772584532243,
+      "macro_f1": 0.5421907028763514,
+      "weighted_f1": 0.5428751796649421
+    },
+    {
+      "mlp_weight": 0.0,
+      "logistic_weight": 0.0,
+      "clip_weight": 1.0,
+      "accuracy": 0.3983450274986096,
+      "top5": 0.6934986433270228,
+      "macro_f1": 0.3835543431356184,
+      "weighted_f1": 0.3840598991490964
+    }
+  ],
+  "best": {
+    "mlp_weight": 0.5,
+    "logistic_weight": 0.5,
+    "clip_weight": 0.0,
+    "accuracy": 0.5580560533456174,
+    "top5": 0.8598160767152223,
+    "macro_f1": 0.5494151274598567,
+    "weighted_f1": 0.5500160011128146
+  },
+  "macro_f1_gain": 0.0,
+  "evaluation_seconds": 16.513746125005127
+}
