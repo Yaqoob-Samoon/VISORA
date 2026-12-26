@@ -1,3 +1,4 @@
+import researchRoutes from "./routes/research.routes.js";
 import searchRoutes from "./routes/search.routes.js";
 import videoRoutes from "./routes/video.routes.js";
 import express from "express";
@@ -90,6 +91,8 @@ export function createApp() {
   app.use("/api/v1/videos", videoRoutes);
 
   app.use("/api/v1/search", searchRoutes);
+
+  app.use("/api/v1/research", researchRoutes);
 
   app.use(notFound);
   app.use(errorHandler);
