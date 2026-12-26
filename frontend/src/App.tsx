@@ -1,28 +1,119 @@
-import { Film } from 'lucide-react'
+import VideoAnalysisPage from './pages/VideoAnalysisPage'
+import { useState } from 'react'
 
-function App() {
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+} from 'react-router-dom'
+
+import Sidebar from './components/layout/Sidebar'
+import Header from './components/layout/Header'
+
+import UploadDialog from './components/video/UploadDialog'
+import VideoPlayer from './components/video/VideoPlayer'
+
+import LibraryPage from './pages/LibraryPage'
+import SearchPage from './pages/SearchPage'
+import HistoryPage from './pages/HistoryPage'
+
+interface PlayerState {
+  title: string
+  url: string
+  timestamp: number
+}
+
+function Workspace() {
+  const navigate = useNavigate()
+
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [uploadOpen, setUploadOpen] = useState(false)
+  const [refreshKey, setRefreshKey] = useState(0)
+  const [player, setPlayer] = useState<PlayerState | null>(null)
+
+  function handleUploadSuccess() {
+    setUploadOpen(false)
+    setRefreshKey(value => value + 1)
+    navigate('/')
+  }
+
   return (
-    <main className="min-h-screen bg-canvas px-8 py-10">
-      <div className="mx-auto max-w-6xl">
-        <header className="flex items-center gap-2">
-          <Film size={24} className="text-primary" />
-          <span className="text-xl font-semibold tracking-tight">
-            VISORA
-          </span>
-        </header>
+    <div className="min-h-screen bg-canvas">
+      <Sidebar
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
 
-        <section className="mt-12">
-          <h1 className="text-heading font-semibold tracking-tight">
-            Video library
-          </h1>
+      <div className="lg:ml-56">
+        <Header
+          onMenu={() => setSidebarOpen(true)}
+          onUpload={() => setUploadOpen(true)}
+        />
 
-          <p className="mt-2 text-secondary">
-            Search, explore and understand your videos.
-          </p>
-        </section>
+        <main className="w-full px-5 py-8 md:px-9 md:py-9">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <LibraryPage
+                  key={refreshKey}
+                  refreshKey={refreshKey}
+                  onUpload={() => setUploadOpen(true)}
+                  onPlay={video =>
+                    navigate(`/videos/${video.id}`)
+                  }
+                />
+              }
+            />
+
+            <Route
+              path="/search"
+              element={
+                <SearchPage
+                  onPlay={(title, url, timestamp) =>
+                    setPlayer({ title, url, timestamp })
+                  }
+                />
+              }
+            />
+
+            <Route
+              path="/videos/:id"
+              element={<VideoAnalysisPage />}
+            />
+
+            <Route path="/history" element={<HistoryPage />} />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
       </div>
-    </main>
+
+      {uploadOpen && (
+        <UploadDialog
+          onClose={() => setUploadOpen(false)}
+          onSuccess={handleUploadSuccess}
+        />
+      )}
+
+      {player && (
+        <VideoPlayer
+          title={player.title}
+          url={player.url}
+          timestamp={player.timestamp}
+          onClose={() => setPlayer(null)}
+        />
+      )}
+    </div>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Workspace />
+    </BrowserRouter>
+  )
+}
