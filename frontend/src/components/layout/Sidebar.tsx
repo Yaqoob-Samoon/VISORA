@@ -1,3 +1,4 @@
+import { Database } from 'lucide-react'
 import { FlaskConical } from 'lucide-react'
 import { ChartNoAxesCombined } from 'lucide-react'
 import {
@@ -84,7 +85,7 @@ export default function Sidebar({ open, onClose }: Props) {
               </NavLink>
             ))}
           </div>
-        
+
           <p className="mb-3 mt-8 px-3 text-[11px] font-semibold uppercase tracking-widest text-muted">
             Research
           </p>
@@ -105,7 +106,7 @@ export default function Sidebar({ open, onClose }: Props) {
             Model performance
           </NavLink>
 
-        
+
           <NavLink
             to="/experiments"
             onClick={onClose}
@@ -120,6 +121,22 @@ export default function Sidebar({ open, onClose }: Props) {
           >
             <FlaskConical size={18} strokeWidth={1.7} />
             Experiments
+          </NavLink>
+
+          <NavLink
+            to="/dataset"
+            onClick={onClose}
+            className={({ isActive }) =>
+              `mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5
+               text-[14px] font-medium transition-colors ${
+                 isActive
+                   ? 'bg-primary-soft text-primary'
+                   : 'text-secondary hover:bg-black/5 hover:text-ink'
+               }`
+            }
+          >
+            <Database size={18} strokeWidth={1.7} />
+            Dataset explorer
           </NavLink>
 
         </nav>

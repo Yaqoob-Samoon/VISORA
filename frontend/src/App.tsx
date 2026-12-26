@@ -1,3 +1,4 @@
+import DatasetPage from './pages/DatasetPage'
 import ExperimentsPage from './pages/ExperimentsPage'
 import PerformancePage from './pages/PerformancePage'
 import VideoAnalysisPage from './pages/VideoAnalysisPage'
@@ -96,7 +97,8 @@ function Workspace() {
               element={<ExperimentsPage />}
             />
 
-            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/dataset" element={<DatasetPage />} />
+          <Route path="/history" element={<HistoryPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
