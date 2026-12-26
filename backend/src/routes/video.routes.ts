@@ -1,3 +1,4 @@
+import { getAnalysis } from "../controllers/analysis.controller.js";
 import { Router } from "express";
 
 import { uploadVideo } from "../middleware/upload.js";
@@ -25,6 +26,8 @@ router.get("/:id/status", getVideoStatus);
 router.get("/:id/thumbnail", getThumbnail);
 
 router.get("/:id/stream", streamVideo);
+
+router.get("/:id/analysis", getAnalysis);
 
 router.get("/:id", getVideo);
 
