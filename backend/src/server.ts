@@ -1,3 +1,4 @@
+import { searchWorker } from "./services/search.service.js";
 import { createApp } from "./app.js";
 import { env } from "./config/env.js";
 import { pool } from "./database/pool.js";
@@ -31,7 +32,11 @@ function shutdown(signal: string) {
 
   server.close(async (error) => {
     try {
-      await pool.end();
+      try {
+        await searchWorker.shutdown();
+      } finally {
+        await pool.end();
+      }
 
       if (error) throw error;
 

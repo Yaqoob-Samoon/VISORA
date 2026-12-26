@@ -1,3 +1,4 @@
+import searchRoutes from "./routes/search.routes.js";
 import videoRoutes from "./routes/video.routes.js";
 import express from "express";
 import cors from "cors";
@@ -87,6 +88,8 @@ export function createApp() {
   });
 
   app.use("/api/v1/videos", videoRoutes);
+
+  app.use("/api/v1/search", searchRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

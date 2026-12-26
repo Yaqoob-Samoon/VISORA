@@ -60,6 +60,9 @@ interface WorkerMessage extends Partial<WorkerProgress> {
   processing_seconds?: number;
   message?: string;
   data?: AnalysisResult;
+  embedding?: number[];
+  dimension?: number;
+  encoding_seconds?: number;
 }
 
 interface PendingRequest {
@@ -277,6 +280,36 @@ export class MLWorker {
         }) + "\n"
       );
     });
+  }
+
+  async encodeText(query: string): Promise<number[]> {
+    const response = await this.request(
+      "encode_text",
+      { query },
+      undefined,
+      30000
+    );
+
+    const vector = response.embedding;
+
+    if (
+      response.type !== "text_embedding" ||
+      !Array.isArray(vector) ||
+      vector.length !== 512 ||
+      !vector.every(Number.isFinite)
+    ) {
+      throw new Error("Invalid text embedding response");
+    }
+
+    const norm = Math.sqrt(
+      vector.reduce((sum, value) => sum + value * value, 0)
+    );
+
+    if (Math.abs(norm - 1) > 0.001) {
+      throw new Error("Text embedding normalization failed");
+    }
+
+    return vector;
   }
 
   async ping(): Promise<boolean> {

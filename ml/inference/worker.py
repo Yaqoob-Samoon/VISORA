@@ -33,6 +33,10 @@ def main():
 
             analyzer = VideoAnalyzer()
 
+            from ml.inference.text_encoder import TextEncoder
+
+            text_encoder = TextEncoder(analyzer.engine)
+
     except Exception:
         traceback.print_exc(file=sys.stderr)
 
@@ -79,6 +83,28 @@ def main():
                     "type": "pong",
                     "id": request_id,
                     "device": str(analyzer.engine.device)
+                })
+
+            elif command == "encode_text":
+
+                query = request.get("query")
+
+                if not isinstance(query, str):
+                    raise ValueError("Invalid search query")
+
+                started_at = time.perf_counter()
+
+                vector = text_encoder.encode_query(query)
+
+                emit({
+                    "type": "text_embedding",
+                    "id": request_id,
+                    "embedding": vector,
+                    "dimension": len(vector),
+                    "encoding_seconds": round(
+                        time.perf_counter() - started_at,
+                        5
+                    )
                 })
 
             elif command == "analyze":
