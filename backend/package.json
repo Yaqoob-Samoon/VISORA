@@ -10,7 +10,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "db:check": "tsx src/database/check.ts",
-    "db:migrate": "tsx src/database/migrate.ts"
+    "db:migrate": "tsx src/database/migrate.ts",
+    "ml:check": "tsx src/workers/check-worker.ts"
   },
   "keywords": [],
   "author": "",
