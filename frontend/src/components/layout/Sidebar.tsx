@@ -1,3 +1,4 @@
+import { FlaskConical } from 'lucide-react'
 import { ChartNoAxesCombined } from 'lucide-react'
 import {
   Library,
@@ -102,6 +103,23 @@ export default function Sidebar({ open, onClose }: Props) {
           >
             <ChartNoAxesCombined size={18} strokeWidth={1.7} />
             Model performance
+          </NavLink>
+
+        
+          <NavLink
+            to="/experiments"
+            onClick={onClose}
+            className={({ isActive }) =>
+              `mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5
+               text-[14px] font-medium transition-colors ${
+                 isActive
+                   ? 'bg-primary-soft text-primary'
+                   : 'text-secondary hover:bg-black/5 hover:text-ink'
+               }`
+            }
+          >
+            <FlaskConical size={18} strokeWidth={1.7} />
+            Experiments
           </NavLink>
 
         </nav>
