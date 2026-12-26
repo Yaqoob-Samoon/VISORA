@@ -1,0 +1,15 @@
+{
+    "dataset": "Places365",
+    "analysis_stage": "final",
+    "completed_files": 39,
+    "total_files": 39,
+    "total_images": 1803460,
+    "represented_classes": 365,
+    "total_target_classes": 365,
+    "minimum_class_size": 3068,
+    "maximum_class_size": 5000,
+    "mean_class_size": 4940.99,
+    "median_class_size": 5000.0,
+    "observed_imbalance_ratio": 1.63,
+    "dataset_size_gib": 22.995
+}

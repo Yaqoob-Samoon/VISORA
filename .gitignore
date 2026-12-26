@@ -77,3 +77,20 @@ artifacts/plots/*_partial.*
 
 # Dataset cache
 .huggingface/
+
+# Dataset partitions
+data/splits/
+
+# Runtime pipeline status
+artifacts/metrics/overnight_status.json
+
+# Local application files
+*.tsbuildinfo
+coverage/
+*.pid
+
+# Generated media
+*.webm
+*.m4v
+*.wav
+*.mp3

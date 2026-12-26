@@ -1,0 +1,15 @@
+{
+    "analysis_stage": "final",
+    "completed_shards": 39,
+    "total_images": 1803460,
+    "unique_hashes": 1791212,
+    "duplicate_groups": 12005,
+    "duplicate_occurrences": 12248,
+    "same_label_duplicate_groups": 884,
+    "redundant_copies": 893,
+    "conflicting_label_groups": 11121,
+    "conflicting_images": 22476,
+    "estimated_clean_samples": 1780091,
+    "duplicate_percentage": 0.67914,
+    "processing_seconds": 1.07
+}

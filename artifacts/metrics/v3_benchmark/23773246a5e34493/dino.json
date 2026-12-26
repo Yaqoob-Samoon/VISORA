@@ -1,0 +1,17 @@
+{
+  "repo": "facebook/dinov2-base",
+  "sample": "23773246a5e3449349a01ae4da26cb928129a222356100a6576ce030bf209207",
+  "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+  "images_per_sec": 29.595085490306023,
+  "extraction_seconds": 3083.2821898720067,
+  "device": "mps",
+  "top1": 0.4551780821917808,
+  "top5": 0.7675616438356164,
+  "macro_f1": 0.4146475141539797,
+  "probe": "ridge one-hot alpha=1",
+  "seed": 42,
+  "training": 73000,
+  "validation": 18250,
+  "embedding_bytes": 280320000,
+  "process_peak_RSS_MiB": 2502.9375
+}

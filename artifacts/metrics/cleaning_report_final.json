@@ -1,0 +1,13 @@
+{
+    "stage": "final",
+    "completed_shards": 39,
+    "source_rows": 1803460,
+    "invalid_source_rows": 0,
+    "valid_embeddings": 1803460,
+    "redundant_duplicates_removed": 893,
+    "conflicting_samples_quarantined": 22476,
+    "clean_samples": 1780091,
+    "remaining_classes": 365,
+    "retention_percentage": 98.70421,
+    "processing_seconds": 1.98
+}

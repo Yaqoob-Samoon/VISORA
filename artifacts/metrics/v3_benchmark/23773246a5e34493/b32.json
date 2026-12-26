@@ -1,0 +1,14 @@
+{
+  "repo": "openai/clip-vit-base-patch32",
+  "sample": "23773246a5e3449349a01ae4da26cb928129a222356100a6576ce030bf209207",
+  "source": "cached V1 features",
+  "top1": 0.4409315068493151,
+  "top5": 0.760986301369863,
+  "macro_f1": 0.3991465514200949,
+  "probe": "ridge one-hot alpha=1",
+  "seed": 42,
+  "training": 73000,
+  "validation": 18250,
+  "embedding_bytes": 186880000,
+  "process_peak_RSS_MiB": 1758.515625
+}

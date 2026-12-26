@@ -1,0 +1,366 @@
+class_id,class_name,image_count,percentage
+0,airfield,5000,0.2772
+1,airplane cabin,5000,0.2772
+2,airport terminal,5000,0.2772
+3,alcove,5000,0.2772
+4,alley,5000,0.2772
+5,amphitheater,5000,0.2772
+6,amusement arcade,5000,0.2772
+7,amusement park,5000,0.2772
+8,apartment building/outdoor,5000,0.2772
+9,aquarium,5000,0.2772
+10,aqueduct,5000,0.2772
+11,arcade,5000,0.2772
+12,arch,5000,0.2772
+13,archaelogical excavation,5000,0.2772
+14,archive,5000,0.2772
+15,arena/hockey,5000,0.2772
+16,arena/performance,5000,0.2772
+17,arena/rodeo,5000,0.2772
+18,army base,5000,0.2772
+19,art gallery,5000,0.2772
+20,art school,5000,0.2772
+21,art studio,5000,0.2772
+22,artists loft,5000,0.2772
+23,assembly line,4168,0.2311
+24,athletic field/outdoor,5000,0.2772
+25,atrium/public,5000,0.2772
+26,attic,5000,0.2772
+27,auditorium,5000,0.2772
+28,auto factory,5000,0.2772
+29,auto showroom,5000,0.2772
+30,badlands,5000,0.2772
+31,bakery/shop,5000,0.2772
+32,balcony/exterior,5000,0.2772
+33,balcony/interior,5000,0.2772
+34,ball pit,5000,0.2772
+35,ballroom,5000,0.2772
+36,bamboo forest,5000,0.2772
+37,bank vault,3500,0.1941
+38,banquet hall,5000,0.2772
+39,bar,5000,0.2772
+40,barn,5000,0.2772
+41,barndoor,5000,0.2772
+42,baseball field,5000,0.2772
+43,basement,5000,0.2772
+44,basketball court/indoor,5000,0.2772
+45,bathroom,5000,0.2772
+46,bazaar/indoor,4421,0.2451
+47,bazaar/outdoor,5000,0.2772
+48,beach,5000,0.2772
+49,beach house,5000,0.2772
+50,beauty salon,5000,0.2772
+51,bedchamber,5000,0.2772
+52,bedroom,5000,0.2772
+53,beer garden,5000,0.2772
+54,beer hall,5000,0.2772
+55,berth,5000,0.2772
+56,biology laboratory,3469,0.1924
+57,boardwalk,5000,0.2772
+58,boat deck,5000,0.2772
+59,boathouse,5000,0.2772
+60,bookstore,5000,0.2772
+61,booth/indoor,5000,0.2772
+62,botanical garden,5000,0.2772
+63,bow window/indoor,5000,0.2772
+64,bowling alley,5000,0.2772
+65,boxing ring,5000,0.2772
+66,bridge,5000,0.2772
+67,building facade,5000,0.2772
+68,bullring,4681,0.2596
+69,burial chamber,5000,0.2772
+70,bus interior,5000,0.2772
+71,bus station/indoor,5000,0.2772
+72,butchers shop,5000,0.2772
+73,butte,5000,0.2772
+74,cabin/outdoor,5000,0.2772
+75,cafeteria,5000,0.2772
+76,campsite,5000,0.2772
+77,campus,5000,0.2772
+78,canal/natural,5000,0.2772
+79,canal/urban,5000,0.2772
+80,candy store,5000,0.2772
+81,canyon,5000,0.2772
+82,car interior,5000,0.2772
+83,carrousel,5000,0.2772
+84,castle,5000,0.2772
+85,catacomb,5000,0.2772
+86,cemetery,5000,0.2772
+87,chalet,5000,0.2772
+88,chemistry lab,3447,0.1911
+89,childs room,5000,0.2772
+90,church/indoor,5000,0.2772
+91,church/outdoor,5000,0.2772
+92,classroom,5000,0.2772
+93,clean room,3871,0.2146
+94,cliff,5000,0.2772
+95,closet,5000,0.2772
+96,clothing store,5000,0.2772
+97,coast,5000,0.2772
+98,cockpit,5000,0.2772
+99,coffee shop,5000,0.2772
+100,computer room,3619,0.2007
+101,conference center,5000,0.2772
+102,conference room,5000,0.2772
+103,construction site,5000,0.2772
+104,corn field,5000,0.2772
+105,corral,5000,0.2772
+106,corridor,5000,0.2772
+107,cottage,5000,0.2772
+108,courthouse,5000,0.2772
+109,courtyard,5000,0.2772
+110,creek,5000,0.2772
+111,crevasse,4457,0.2471
+112,crosswalk,5000,0.2772
+113,dam,5000,0.2772
+114,delicatessen,5000,0.2772
+115,department store,5000,0.2772
+116,desert/sand,5000,0.2772
+117,desert/vegetation,5000,0.2772
+118,desert road,5000,0.2772
+119,diner/outdoor,5000,0.2772
+120,dining hall,5000,0.2772
+121,dining room,5000,0.2772
+122,discotheque,5000,0.2772
+123,doorway/outdoor,5000,0.2772
+124,dorm room,5000,0.2772
+125,downtown,5000,0.2772
+126,dressing room,3068,0.1701
+127,driveway,5000,0.2772
+128,drugstore,3781,0.2097
+129,elevator/door,4461,0.2474
+130,elevator lobby,5000,0.2772
+131,elevator shaft,5000,0.2772
+132,embassy,5000,0.2772
+133,engine room,5000,0.2772
+134,entrance hall,5000,0.2772
+135,escalator/indoor,4254,0.2359
+136,excavation,5000,0.2772
+137,fabric store,3858,0.2139
+138,farm,5000,0.2772
+139,fastfood restaurant,5000,0.2772
+140,field/cultivated,5000,0.2772
+141,field/wild,5000,0.2772
+142,field road,5000,0.2772
+143,fire escape,5000,0.2772
+144,fire station,5000,0.2772
+145,fishpond,5000,0.2772
+146,flea market/indoor,5000,0.2772
+147,florist shop/indoor,5000,0.2772
+148,food court,5000,0.2772
+149,football field,5000,0.2772
+150,forest/broadleaf,5000,0.2772
+151,forest path,5000,0.2772
+152,forest road,5000,0.2772
+153,formal garden,5000,0.2772
+154,fountain,5000,0.2772
+155,galley,4330,0.2401
+156,garage/indoor,5000,0.2772
+157,garage/outdoor,5000,0.2772
+158,gas station,5000,0.2772
+159,gazebo/exterior,5000,0.2772
+160,general store/indoor,4735,0.2626
+161,general store/outdoor,5000,0.2772
+162,gift shop,5000,0.2772
+163,glacier,5000,0.2772
+164,golf course,5000,0.2772
+165,greenhouse/indoor,5000,0.2772
+166,greenhouse/outdoor,4939,0.2739
+167,grotto,5000,0.2772
+168,gymnasium/indoor,4906,0.272
+169,hangar/indoor,5000,0.2772
+170,hangar/outdoor,5000,0.2772
+171,harbor,5000,0.2772
+172,hardware store,5000,0.2772
+173,hayfield,5000,0.2772
+174,heliport,5000,0.2772
+175,highway,5000,0.2772
+176,home office,5000,0.2772
+177,home theater,5000,0.2772
+178,hospital,5000,0.2772
+179,hospital room,5000,0.2772
+180,hot spring,5000,0.2772
+181,hotel/outdoor,5000,0.2772
+182,hotel room,5000,0.2772
+183,house,5000,0.2772
+184,hunting lodge/outdoor,5000,0.2772
+185,ice cream parlor,5000,0.2772
+186,ice floe,5000,0.2772
+187,ice shelf,5000,0.2772
+188,ice skating rink/indoor,4104,0.2276
+189,ice skating rink/outdoor,5000,0.2772
+190,iceberg,5000,0.2772
+191,igloo,5000,0.2772
+192,industrial area,5000,0.2772
+193,inn/outdoor,5000,0.2772
+194,islet,5000,0.2772
+195,jacuzzi/indoor,3116,0.1728
+196,jail cell,5000,0.2772
+197,japanese garden,5000,0.2772
+198,jewelry shop,5000,0.2772
+199,junkyard,5000,0.2772
+200,kasbah,5000,0.2772
+201,kennel/outdoor,5000,0.2772
+202,kindergarden classroom,5000,0.2772
+203,kitchen,5000,0.2772
+204,lagoon,5000,0.2772
+205,lake/natural,5000,0.2772
+206,landfill,5000,0.2772
+207,landing deck,5000,0.2772
+208,laundromat,5000,0.2772
+209,lawn,5000,0.2772
+210,lecture room,5000,0.2772
+211,legislative chamber,5000,0.2772
+212,library/indoor,5000,0.2772
+213,library/outdoor,5000,0.2772
+214,lighthouse,5000,0.2772
+215,living room,5000,0.2772
+216,loading dock,5000,0.2772
+217,lobby,5000,0.2772
+218,lock chamber,5000,0.2772
+219,locker room,5000,0.2772
+220,mansion,5000,0.2772
+221,manufactured home,5000,0.2772
+222,market/indoor,4266,0.2365
+223,market/outdoor,5000,0.2772
+224,marsh,5000,0.2772
+225,martial arts gym,5000,0.2772
+226,mausoleum,5000,0.2772
+227,medina,5000,0.2772
+228,mezzanine,5000,0.2772
+229,moat/water,5000,0.2772
+230,mosque/outdoor,5000,0.2772
+231,motel,5000,0.2772
+232,mountain,5000,0.2772
+233,mountain path,5000,0.2772
+234,mountain snowy,5000,0.2772
+235,movie theater/indoor,5000,0.2772
+236,museum/indoor,5000,0.2772
+237,museum/outdoor,5000,0.2772
+238,music studio,5000,0.2772
+239,natural history museum,5000,0.2772
+240,nursery,5000,0.2772
+241,nursing home,5000,0.2772
+242,oast house,5000,0.2772
+243,ocean,5000,0.2772
+244,office,5000,0.2772
+245,office building,5000,0.2772
+246,office cubicles,5000,0.2772
+247,oilrig,5000,0.2772
+248,operating room,4826,0.2676
+249,orchard,5000,0.2772
+250,orchestra pit,5000,0.2772
+251,pagoda,5000,0.2772
+252,palace,5000,0.2772
+253,pantry,5000,0.2772
+254,park,5000,0.2772
+255,parking garage/indoor,5000,0.2772
+256,parking garage/outdoor,5000,0.2772
+257,parking lot,5000,0.2772
+258,pasture,5000,0.2772
+259,patio,5000,0.2772
+260,pavilion,5000,0.2772
+261,pet shop,4988,0.2766
+262,pharmacy,5000,0.2772
+263,phone booth,5000,0.2772
+264,physics laboratory,5000,0.2772
+265,picnic area,5000,0.2772
+266,pier,5000,0.2772
+267,pizzeria,5000,0.2772
+268,playground,5000,0.2772
+269,playroom,5000,0.2772
+270,plaza,5000,0.2772
+271,pond,5000,0.2772
+272,porch,5000,0.2772
+273,promenade,5000,0.2772
+274,pub/indoor,5000,0.2772
+275,racecourse,5000,0.2772
+276,raceway,5000,0.2772
+277,raft,5000,0.2772
+278,railroad track,5000,0.2772
+279,rainforest,5000,0.2772
+280,reception,5000,0.2772
+281,recreation room,5000,0.2772
+282,repair shop,5000,0.2772
+283,residential neighborhood,5000,0.2772
+284,restaurant,5000,0.2772
+285,restaurant kitchen,5000,0.2772
+286,restaurant patio,5000,0.2772
+287,rice paddy,5000,0.2772
+288,river,5000,0.2772
+289,rock arch,5000,0.2772
+290,roof garden,5000,0.2772
+291,rope bridge,5000,0.2772
+292,ruin,5000,0.2772
+293,runway,5000,0.2772
+294,sandbox,5000,0.2772
+295,sauna,4020,0.2229
+296,schoolhouse,5000,0.2772
+297,science museum,5000,0.2772
+298,server room,5000,0.2772
+299,shed,5000,0.2772
+300,shoe shop,5000,0.2772
+301,shopfront,5000,0.2772
+302,shopping mall/indoor,5000,0.2772
+303,shower,5000,0.2772
+304,ski resort,5000,0.2772
+305,ski slope,5000,0.2772
+306,sky,5000,0.2772
+307,skyscraper,5000,0.2772
+308,slum,5000,0.2772
+309,snowfield,5000,0.2772
+310,soccer field,5000,0.2772
+311,stable,5000,0.2772
+312,stadium/baseball,5000,0.2772
+313,stadium/football,5000,0.2772
+314,stadium/soccer,5000,0.2772
+315,stage/indoor,5000,0.2772
+316,stage/outdoor,5000,0.2772
+317,staircase,5000,0.2772
+318,storage room,5000,0.2772
+319,street,5000,0.2772
+320,subway station/platform,5000,0.2772
+321,supermarket,5000,0.2772
+322,sushi bar,5000,0.2772
+323,swamp,5000,0.2772
+324,swimming hole,5000,0.2772
+325,swimming pool/indoor,5000,0.2772
+326,swimming pool/outdoor,5000,0.2772
+327,synagogue/outdoor,5000,0.2772
+328,television room,5000,0.2772
+329,television studio,5000,0.2772
+330,temple/asia,5000,0.2772
+331,throne room,5000,0.2772
+332,ticket booth,5000,0.2772
+333,topiary garden,5000,0.2772
+334,tower,5000,0.2772
+335,toyshop,5000,0.2772
+336,train interior,5000,0.2772
+337,train station/platform,5000,0.2772
+338,tree farm,5000,0.2772
+339,tree house,5000,0.2772
+340,trench,5000,0.2772
+341,tundra,5000,0.2772
+342,underwater/ocean deep,5000,0.2772
+343,utility room,5000,0.2772
+344,valley,5000,0.2772
+345,vegetable garden,5000,0.2772
+346,veterinarians office,4809,0.2667
+347,viaduct,5000,0.2772
+348,village,5000,0.2772
+349,vineyard,5000,0.2772
+350,volcano,5000,0.2772
+351,volleyball court/outdoor,4366,0.2421
+352,waiting room,5000,0.2772
+353,water park,5000,0.2772
+354,water tower,5000,0.2772
+355,waterfall,5000,0.2772
+356,watering hole,5000,0.2772
+357,wave,5000,0.2772
+358,wet bar,5000,0.2772
+359,wheat field,5000,0.2772
+360,wind farm,5000,0.2772
+361,windmill,5000,0.2772
+362,yard,5000,0.2772
+363,youth hostel,5000,0.2772
+364,zen garden,5000,0.2772

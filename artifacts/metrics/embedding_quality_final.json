@@ -1,0 +1,18 @@
+{
+    "completed_shards": 39,
+    "total_embeddings": 1803460,
+    "embedding_dimensions": 512,
+    "precision": "float32",
+    "represented_classes": 365,
+    "nan_values": 0,
+    "infinite_values": 0,
+    "invalid_labels": 0,
+    "invalid_hashes": 0,
+    "invalid_normalizations": 0,
+    "minimum_norm": 1.0,
+    "maximum_norm": 1.0,
+    "unique_image_hashes": 1791212,
+    "exact_duplicate_occurrences": 12248,
+    "duplicate_percentage": 0.67914,
+    "embedding_storage_gib": 3.5593
+}

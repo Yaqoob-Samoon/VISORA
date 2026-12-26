@@ -1,0 +1,20 @@
+{
+    "stage": "final",
+    "split_method": "stratified_random",
+    "random_seed": 42,
+    "total_samples": 1780091,
+    "total_classes": 365,
+    "training_samples": 1424072,
+    "validation_samples": 178009,
+    "testing_samples": 178010,
+    "training_percentage": 80.0,
+    "validation_percentage": 10.0,
+    "testing_percentage": 10.0001,
+    "training_classes": 365,
+    "validation_classes": 365,
+    "testing_classes": 365,
+    "index_overlap": 0,
+    "exact_hash_overlap": 0,
+    "missing_samples": 0,
+    "processing_seconds": 1.288
+}

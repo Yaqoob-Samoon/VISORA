@@ -1,0 +1,66 @@
+{
+    "dataset_revision": "2bcb4953a4cd2081ace0c81c97081891551128a2",
+    "clip_model": "openai/clip-vit-base-patch32",
+    "source_images": 1803460,
+    "device": "mps",
+    "models": {
+        "logistic_regression": {
+            "input_dim": 512,
+            "num_classes": 365,
+            "epochs": 15,
+            "batch_size": 2048,
+            "learning_rate": 0.003,
+            "weight_decay": 0.0001,
+            "optimizer": "AdamW",
+            "loss": "cross_entropy",
+            "patience": 3,
+            "min_delta": 0.0005
+        },
+        "linear_svm": {
+            "input_dim": 512,
+            "num_classes": 365,
+            "epochs": 15,
+            "batch_size": 2048,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "optimizer": "AdamW",
+            "loss": "multiclass_hinge",
+            "margin": 1.0,
+            "patience": 3,
+            "min_delta": 0.0005
+        },
+        "mlp": {
+            "input_dim": 512,
+            "num_classes": 365,
+            "hidden_layers": [
+                1024,
+                512
+            ],
+            "dropout": 0.3,
+            "batch_normalization": true,
+            "activation": "ReLU",
+            "epochs": 25,
+            "batch_size": 1024,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001,
+            "optimizer": "AdamW",
+            "loss": "cross_entropy",
+            "patience": 5,
+            "min_delta": 0.0005
+        }
+    },
+    "training_policy": {
+        "seed": 42,
+        "feature_precision": "float32",
+        "label_precision": "int64",
+        "selection_metric": "validation_macro_f1",
+        "shuffle_training": true,
+        "shuffle_validation": false,
+        "save_best_model": true,
+        "save_latest_checkpoint": true,
+        "early_stopping": true,
+        "test_during_training": false,
+        "mixed_precision": false,
+        "num_workers": 0
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "stage": "final",
+    "total_samples": 1780091,
+    "feature_dimensions": 512,
+    "feature_dtype": "float32",
+    "label_dtype": "int16",
+    "classes": 365,
+    "features_shape": [
+        1780091,
+        512
+    ],
+    "labels_shape": [
+        1780091
+    ],
+    "storage_gib": 3.3986,
+    "memory_mapping": true,
+    "processing_seconds": 5.76
+}

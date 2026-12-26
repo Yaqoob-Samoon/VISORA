@@ -1,0 +1,17 @@
+{
+  "repo": "openai/clip-vit-base-patch16",
+  "sample": "23773246a5e3449349a01ae4da26cb928129a222356100a6576ce030bf209207",
+  "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "images_per_sec": 34.00994322907668,
+  "extraction_seconds": 2683.0388802879897,
+  "device": "mps",
+  "top1": 0.44717808219178085,
+  "top5": 0.7568219178082192,
+  "macro_f1": 0.4027980120017552,
+  "probe": "ridge one-hot alpha=1",
+  "seed": 42,
+  "training": 73000,
+  "validation": 18250,
+  "embedding_bytes": 186880000,
+  "process_peak_RSS_MiB": 2465.5
+}
