@@ -94,3 +94,4 @@ coverage/
 *.m4v
 *.wav
 *.mp3
+artifacts/plots/sample_images_final.png
