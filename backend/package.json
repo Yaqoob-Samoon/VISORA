@@ -9,7 +9,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "db:check": "tsx src/database/check.ts"
+    "db:check": "tsx src/database/check.ts",
+    "db:migrate": "tsx src/database/migrate.ts"
   },
   "keywords": [],
   "author": "",
