@@ -1,3 +1,4 @@
+import videoRoutes from "./routes/video.routes.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -84,6 +85,8 @@ export function createApp() {
       });
     }
   });
+
+  app.use("/api/v1/videos", videoRoutes);
 
   app.use(notFound);
   app.use(errorHandler);
