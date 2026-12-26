@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "db:check": "tsx src/database/check.ts",
     "db:migrate": "tsx src/database/migrate.ts",
-    "ml:check": "tsx src/workers/check-worker.ts"
+    "ml:check": "tsx src/workers/check-worker.ts",
+    "ml:import": "tsx src/database/import-experiments.ts"
   },
   "keywords": [],
   "author": "",
