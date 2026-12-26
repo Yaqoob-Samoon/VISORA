@@ -1,0 +1,106 @@
+{
+  "sample": "23773246a5e3449349a01ae4da26cb928129a222356100a6576ce030bf209207",
+  "training": 73000,
+  "validation": 18250,
+  "classes": 365,
+  "probe": "Ridge one-hot alpha=1",
+  "fusion": "equal-weight normalized concatenation",
+  "selection_metric": "macro_f1",
+  "results": [
+    {
+      "name": "b32",
+      "encoders": [
+        "b32"
+      ],
+      "dimensions": 512,
+      "top1": 0.4409315068493151,
+      "top5": 0.760986301369863,
+      "macro_f1": 0.3991465514200949,
+      "seconds": 0.2772594999987632
+    },
+    {
+      "name": "b16",
+      "encoders": [
+        "b16"
+      ],
+      "dimensions": 512,
+      "top1": 0.44717808219178085,
+      "top5": 0.7568219178082192,
+      "macro_f1": 0.4027980120017552,
+      "seconds": 0.2130412919941591
+    },
+    {
+      "name": "dino",
+      "encoders": [
+        "dino"
+      ],
+      "dimensions": 768,
+      "top1": 0.4551780821917808,
+      "top5": 0.7675616438356164,
+      "macro_f1": 0.4146475141539797,
+      "seconds": 0.33805800000118325
+    },
+    {
+      "name": "b32 + dino",
+      "encoders": [
+        "b32",
+        "dino"
+      ],
+      "dimensions": 1280,
+      "top1": 0.4849315068493151,
+      "top5": 0.7944657534246575,
+      "macro_f1": 0.4495315553210422,
+      "seconds": 0.9293244170039543
+    },
+    {
+      "name": "b16 + dino",
+      "encoders": [
+        "b16",
+        "dino"
+      ],
+      "dimensions": 1280,
+      "top1": 0.4881643835616438,
+      "top5": 0.7962739726027397,
+      "macro_f1": 0.4527549230334966,
+      "seconds": 0.5352742910035886
+    },
+    {
+      "name": "b32 + b16 + dino",
+      "encoders": [
+        "b32",
+        "b16",
+        "dino"
+      ],
+      "dimensions": 1792,
+      "top1": 0.4978630136986301,
+      "top5": 0.8025753424657535,
+      "macro_f1": 0.46423960928013225,
+      "seconds": 1.1042835409971303
+    }
+  ],
+  "best": {
+    "name": "b32 + b16 + dino",
+    "encoders": [
+      "b32",
+      "b16",
+      "dino"
+    ],
+    "dimensions": 1792,
+    "top1": 0.4978630136986301,
+    "top5": 0.8025753424657535,
+    "macro_f1": 0.46423960928013225,
+    "seconds": 1.1042835409971303
+  },
+  "best_single": {
+    "name": "dino",
+    "encoders": [
+      "dino"
+    ],
+    "dimensions": 768,
+    "top1": 0.4551780821917808,
+    "top5": 0.7675616438356164,
+    "macro_f1": 0.4146475141539797,
+    "seconds": 0.33805800000118325
+  },
+  "total_seconds": 7.557706082996447
+}
