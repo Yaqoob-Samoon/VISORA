@@ -12,7 +12,8 @@
     "db:check": "tsx src/database/check.ts",
     "db:migrate": "tsx src/database/migrate.ts",
     "ml:check": "tsx src/workers/check-worker.ts",
-    "ml:import": "tsx src/database/import-experiments.ts"
+    "ml:import": "tsx src/database/import-experiments.ts",
+    "worker": "tsx src/workers/queue.worker.ts"
   },
   "keywords": [],
   "author": "",
