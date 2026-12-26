@@ -1,3 +1,4 @@
+import PerformancePage from './pages/PerformancePage'
 import VideoAnalysisPage from './pages/VideoAnalysisPage'
 import { useState } from 'react'
 
@@ -82,6 +83,11 @@ function Workspace() {
             <Route
               path="/videos/:id"
               element={<VideoAnalysisPage />}
+            />
+
+            <Route
+              path="/performance"
+              element={<PerformancePage />}
             />
 
             <Route path="/history" element={<HistoryPage />} />

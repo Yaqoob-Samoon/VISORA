@@ -1,3 +1,4 @@
+import { ChartNoAxesCombined } from 'lucide-react'
 import {
   Library,
   Search,
@@ -82,6 +83,27 @@ export default function Sidebar({ open, onClose }: Props) {
               </NavLink>
             ))}
           </div>
+        
+          <p className="mb-3 mt-8 px-3 text-[11px] font-semibold uppercase tracking-widest text-muted">
+            Research
+          </p>
+
+          <NavLink
+            to="/performance"
+            onClick={onClose}
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-lg px-3 py-2.5
+               text-[14px] font-medium transition-colors ${
+                 isActive
+                   ? 'bg-primary-soft text-primary'
+                   : 'text-secondary hover:bg-black/5 hover:text-ink'
+               }`
+            }
+          >
+            <ChartNoAxesCombined size={18} strokeWidth={1.7} />
+            Model performance
+          </NavLink>
+
         </nav>
 
         <div className="mt-auto border-t border-line px-6 py-5">
