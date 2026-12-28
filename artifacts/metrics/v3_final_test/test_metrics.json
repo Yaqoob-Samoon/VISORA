@@ -1,0 +1,21 @@
+{
+  "model": "VISORA V3 Fusion MLP",
+  "split": "test",
+  "samples": 178010,
+  "classes": 365,
+  "best_epoch": 20,
+  "accuracy": 0.5734228414134037,
+  "top3": 0.7961181956069884,
+  "top5": 0.8688669175888994,
+  "macro_precision": 0.5662977261594164,
+  "macro_recall": 0.5725309717034833,
+  "macro_f1": 0.5658400946041909,
+  "weighted_precision": 0.5665447964759615,
+  "weighted_recall": 0.5734228414134037,
+  "weighted_f1": 0.566408683810758,
+  "loss": 1.5442309306984596,
+  "correct_predictions": 102075,
+  "incorrect_predictions": 75935,
+  "evaluation_seconds": 8.501841249999416,
+  "cached_features_per_second": 20937.81744042942
+}

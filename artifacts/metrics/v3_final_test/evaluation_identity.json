@@ -1,0 +1,9 @@
+{
+  "model": "VISORA V3 Fusion",
+  "dataset_fingerprint": "4d44c2d0a44854b4e242038aa4998a5d75da198e9e9248b9578db1e11590147d",
+  "checkpoint_sha256": "e78be51cbf5f293936670106c9c67c884f313749a4da4575079257907d910f66",
+  "test_indices_sha256": "273b69ae254095a5103c1fc08e7e33310b422b888b8e37d7b7ad96d31a2308c7",
+  "best_epoch": 20,
+  "samples": 178010,
+  "classes": 365
+}
