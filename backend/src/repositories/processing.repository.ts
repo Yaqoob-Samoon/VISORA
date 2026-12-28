@@ -97,6 +97,9 @@ export async function saveAnalysis(
       throw new Error("Job is no longer active");
     }
 
+    if (result.classifier_version !== "3.0.0") {
+      throw new Error("Refusing to save unverified classifier results");
+    }
     const models = await client.query(`
       SELECT
         c.id AS classifier_id,
@@ -104,7 +107,7 @@ export async function saveAnalysis(
       FROM model_versions c
       JOIN model_versions e ON c.encoder_id = e.id
       WHERE c.name = 'visora-scene-mlp'
-      AND c.version = '2.0.0'
+      AND c.version = '3.0.0'
       AND c.is_active = TRUE
       AND e.name = 'clip-vit-base-patch32'
       AND e.version = '1.0.0'

@@ -25,7 +25,13 @@ ENCODER = "openai/clip-vit-base-patch32"
 
 class VisoraEngine:
 
-    def __init__(self):
+    def __init__(self, *, fusion=False):
+        self.fusion = fusion
+        self.classifier_dim = 1280 if fusion else 512
+        checkpoint_path = CHECKPOINT
+        if fusion:
+            checkpoint_path = (ROOT / "artifacts/models/checkpoints/"
+                               "visora_v3/fusion/mlp/best.pt")
 
         self.device = torch.device(
             "mps" if torch.backends.mps.is_available()
@@ -42,13 +48,24 @@ class VisoraEngine:
             raise ValueError("Invalid class mapping")
 
         checkpoint = torch.load(
-            CHECKPOINT,
+            checkpoint_path,
             map_location="cpu",
             weights_only=True
         )
 
         identity = checkpoint["identity"]
         config = identity["config"]
+
+        if fusion:
+            import hashlib
+            report = ROOT / "artifacts/metrics/v3_final_test/evaluation_identity.json"
+            expected = json.loads(report.read_text())
+            if (identity["encoder"] != "fusion" or identity["engine_version"] != 3
+                    or identity["dataset"] != expected["dataset_fingerprint"]
+                    or checkpoint["epoch"] != expected["best_epoch"]
+                    or hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
+                    != expected["checkpoint_sha256"]):
+                raise ValueError("Fusion checkpoint differs from evaluated model")
 
         if identity.get("smoke"):
             raise ValueError("Synthetic checkpoint rejected")
@@ -57,7 +74,7 @@ class VisoraEngine:
             raise ValueError("Unexpected model architecture")
 
         if (
-            config["input_dim"] != 512
+            config["input_dim"] != self.classifier_dim
             or config["num_classes"] != 365
         ):
             raise ValueError("Incompatible model dimensions")
@@ -86,6 +103,14 @@ class VisoraEngine:
             ENCODER,
             local_files_only=True
         ).to(self.device).eval()
+
+        if fusion:
+            from transformers import AutoImageProcessor, AutoModel
+            name = "facebook/dinov2-base"
+            options = dict(revision="f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+                           local_files_only=True)
+            self.dino_processor = AutoImageProcessor.from_pretrained(name, **options)
+            self.dino = AutoModel.from_pretrained(name, **options).to(self.device).eval()
 
         self.epoch = checkpoint["epoch"]
 
@@ -133,13 +158,28 @@ class VisoraEngine:
         return features
 
     @torch.inference_mode()
+    def encode_for_analysis(self, images):
+        clip = self.encode_images(images)
+        if not self.fusion:
+            return clip, clip
+        pixels = self.dino_processor(
+            images=[img.convert("RGB") for img in images], return_tensors="pt"
+        )["pixel_values"].to(self.device)
+        cls = self.dino(pixel_values=pixels).last_hidden_state[:, 0, :]
+        dino = F.normalize(cls.float(), p=2, dim=1)
+        if dino.shape != (len(images), 768) or not torch.isfinite(dino).all():
+            raise ValueError("Invalid DINO features")
+        fused = torch.cat((clip, dino), dim=1) * float(np.float32(1 / np.sqrt(2)))
+        return clip, fused
+
+    @torch.inference_mode()
     def classify_embeddings(self, features, top_k=5):
 
         if not 1 <= top_k <= 365:
             raise ValueError("Invalid top_k")
 
-        if features.ndim != 2 or features.shape[1] != 512:
-            raise ValueError("Expected 512-dimensional embeddings")
+        if features.ndim != 2 or features.shape[1] != self.classifier_dim:
+            raise ValueError(f"Expected {self.classifier_dim}-dimensional classifier inputs")
 
         features = features.to(
             self.device,
@@ -190,10 +230,10 @@ class VisoraEngine:
     @torch.inference_mode()
     def analyze_images(self, images, top_k=5):
 
-        features = self.encode_images(images)
+        features, inputs = self.encode_for_analysis(images)
 
         predictions = self.classify_embeddings(
-            features,
+            inputs,
             top_k
         )
 

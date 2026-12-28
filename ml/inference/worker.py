@@ -31,7 +31,8 @@ def main():
         with redirect_stdout(sys.stderr):
             from ml.inference.video_analyzer import VideoAnalyzer
 
-            analyzer = VideoAnalyzer()
+            from ml.inference.engine import VisoraEngine
+            analyzer = VideoAnalyzer(VisoraEngine(fusion=True))
 
             from ml.inference.text_encoder import TextEncoder
 
@@ -50,7 +51,8 @@ def main():
     emit({
         "type": "ready",
         "device": str(analyzer.engine.device),
-        "model": "visora_v2_mlp",
+        "model": "visora_v3_fusion_mlp",
+        "classifier_dimensions": 1280,
         "encoder": "openai/clip-vit-base-patch32",
         "epoch": analyzer.engine.epoch,
         "classes": 365,
@@ -157,7 +159,7 @@ def main():
                     "type": "result",
                     "id": request_id,
                     "processing_seconds": round(elapsed, 3),
-                    "data": result
+                    "data": {**result, "classifier_version": "3.0.0"}
                 })
 
             elif command == "shutdown":

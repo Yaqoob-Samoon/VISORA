@@ -43,7 +43,8 @@ router.get("/models", async (_req, res) => {
       m.version,
       m.architecture,
       m.is_active,
-      encoder.architecture AS encoder
+      CASE WHEN m.name='visora-scene-mlp' AND m.version='3.0.0'
+        THEN 'CLIP + DINOv2 (1,280 features)' ELSE encoder.architecture END AS encoder
 
     FROM experiments e
 

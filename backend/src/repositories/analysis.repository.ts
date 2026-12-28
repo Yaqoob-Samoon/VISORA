@@ -89,7 +89,12 @@ export async function getVideoAnalysis(videoId: string) {
         JOIN model_versions m ON m.id = p.model_id
         WHERE p.scene_id = s.id
         AND m.name = 'visora-scene-mlp'
-        AND m.version = '2.0.0'
+        AND m.version IN ('2.0.0','3.0.0')
+        AND (m.version = '3.0.0' OR NOT EXISTS (
+          SELECT 1 FROM scene_predictions newer
+          JOIN model_versions mv ON mv.id = newer.model_id
+          WHERE newer.scene_id = s.id AND mv.name = m.name AND mv.version = '3.0.0'
+        ))
       ), '[]'::jsonb) AS predictions,
 
       COALESCE((

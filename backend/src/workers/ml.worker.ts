@@ -36,6 +36,7 @@ export interface AnalyzedScene {
 }
 
 export interface AnalysisResult {
+  classifier_version?: string;
   video: string;
   total_scenes: number;
   total_frames_analyzed: number;
@@ -163,6 +164,11 @@ export class MLWorker {
         if (message.type === "ready") {
           clearTimeout(startupTimer);
 
+          if (message.model !== "visora_v3_fusion_mlp" || message.epoch !== 20) {
+            fail(new Error("V3 Fusion epoch 20 worker required"));
+            child.kill("SIGKILL");
+            return;
+          }
           this.ready = true;
 
           console.log("[ML] Worker ready");
@@ -339,6 +345,9 @@ export class MLWorker {
       throw new Error("Invalid ML analysis response");
     }
 
+    if (response.data.classifier_version !== "3.0.0") {
+      throw new Error("Missing V3 prediction identity");
+    }
     return response.data;
   }
 

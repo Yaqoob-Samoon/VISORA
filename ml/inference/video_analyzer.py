@@ -48,9 +48,9 @@ class VideoAnalyzer:
                 round(frame_number / fps * 1000)
             )
 
-        embeddings = self.engine.encode_images(images)
+        embeddings, inputs = self.engine.encode_for_analysis(images)
 
-        logits = self.engine.classifier(embeddings)
+        logits = self.engine.classifier(inputs)
 
         probabilities = torch.softmax(
             logits,

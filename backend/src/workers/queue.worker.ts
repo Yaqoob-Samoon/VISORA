@@ -44,6 +44,12 @@ async function main() {
       throw new Error("Another VISORA queue worker is running");
     }
 
+    const registry = await client.query(`
+      SELECT id FROM model_versions WHERE name='visora-scene-mlp'
+      AND version='3.0.0' AND is_active
+    `);
+    if (registry.rowCount !== 1) throw new Error("Activate Fusion V3 before starting queue");
+
     const recovered = await client.query(`
       WITH recovered AS (
         UPDATE processing_jobs
