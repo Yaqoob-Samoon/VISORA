@@ -1,3 +1,4 @@
+from math import ceil
 from pathlib import Path
 
 from scenedetect import detect, AdaptiveDetector
@@ -32,13 +33,12 @@ def detect_scenes(video_path):
 
         frame_count = end_frame - start_frame
 
-        selected = sorted(set(
-            start_frame + min(
-                frame_count - 1,
-                int(frame_count * position)
-            )
-            for position in (0.2, 0.5, 0.8)
-        ))
+        # Aim for one sample/s. Bound full-resolution batch memory.
+        n = min(frame_count, 15, max(3, ceil(end.seconds - start.seconds)))
+        if n % 2 == 0 and n < frame_count:
+            n += 1
+        selected = [start_frame + ((2*i + 1)*frame_count)//(2*n)
+                    for i in range(n)]
 
         scenes.append({
             "scene_number": number,

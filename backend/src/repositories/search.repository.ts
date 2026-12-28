@@ -1,3 +1,4 @@
+import { moments } from "./moments.js";
 import { pool } from "../database/pool.js";
 
 export async function searchScenes(
@@ -15,13 +16,7 @@ export async function searchScenes(
         s.start_ms,
         s.end_ms,
         f.timestamp_ms,
-        1 - (e.embedding <=> $1::vector) AS similarity,
-        ROW_NUMBER() OVER (
-          PARTITION BY s.id
-          ORDER BY
-            e.embedding <=> $1::vector,
-            f.timestamp_ms
-        ) AS frame_rank
+        1 - (e.embedding <=> $1::vector) AS similarity
 
       FROM embeddings e
 
@@ -72,27 +67,21 @@ export async function searchScenes(
       WHERE p.scene_id = r.scene_id
         AND p.prediction_rank = 1
         AND classifier.name = 'visora-scene-mlp'
-        AND classifier.version = '2.0.0'
-        AND classifier.is_active = TRUE
+        AND classifier.version IN ('2.0.0','3.0.0')
+      ORDER BY (classifier.version = '3.0.0') DESC
 
       LIMIT 1
     ) prediction ON TRUE
 
-    WHERE r.frame_rank = 1
+    ORDER BY r.scene_id, r.timestamp_ms
+  `, [JSON.stringify(embedding), videoId ?? null]);
 
-    ORDER BY
-      r.similarity DESC,
-      r.video_id,
-      r.start_ms
-
-    LIMIT $3
-  `, [
-    JSON.stringify(embedding),
-    videoId ?? null,
-    limit
-  ]);
-
-  return result.rows.map((row, index) => ({
+  // Provisional CLIP cosine cutoff. Tune on labeled search queries.
+  const floor = Number(process.env.VISORA_MIN_SIMILARITY ?? "0.23");
+  if (!Number.isFinite(floor) || floor <= 0 || floor > 1) {
+    throw new Error("VISORA_MIN_SIMILARITY must be in (0,1]");
+  }
+  return moments(result.rows, limit, floor).map((row, index) => ({
     rank: index + 1,
     video_id: row.video_id,
     title: row.title,
