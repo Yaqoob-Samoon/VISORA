@@ -1,3 +1,4 @@
+import ClassMetrics from "./ClassMetrics"
 import { useEffect, useState } from 'react'
 import { LoaderCircle, Info } from 'lucide-react'
 
@@ -10,7 +11,7 @@ import {
 import type { ResearchModels } from '../services/research'
 
 import { getErrorMessage } from '../services/api'
-import ModelComparison from '../components/charts/ModelComparison'
+import ModelComparison from './ValidationComparison'
 
 export default function PerformancePage() {
   const [data, setData] = useState<ResearchModels | null>(null)
@@ -51,6 +52,12 @@ export default function PerformancePage() {
   }
 
   const metrics = active.validation_metrics
+  const testOrder = ['accuracy', 'top3', 'top5', 'macro_f1']
+  const heldOut = active.version === '3.0.0' && active.test_metrics
+    ? Object.entries(active.test_metrics).filter(([key]) =>
+        testOrder.includes(key))
+        .sort(([a], [b]) => testOrder.indexOf(a) - testOrder.indexOf(b))
+    : []
 
   const summary = [
     {
@@ -90,15 +97,34 @@ export default function PerformancePage() {
         </div>
 
         <span className="rounded-full bg-primary-soft px-3 py-1.5 text-xs font-medium text-primary">
-          Validation results
+          {heldOut.length ? 'Validation and test results' : 'Validation results'}
         </span>
       </div>
+
+      {heldOut.length > 0 && (
+        <section className="rounded-xl border border-line bg-white p-6">
+          <h2 className="font-semibold">V3 Fusion · Held-out image test</h2>
+          <p className="mt-2 text-sm text-secondary">
+            Epoch {active.best_epoch} · custom Places365 split · {active.test_samples.toLocaleString()} images · 365 classes
+          </p>
+          <dl className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {heldOut.map(([key, value]) => (
+              <div key={key}>
+                <dt className="text-sm text-secondary">
+                  {key === 'accuracy' ? 'Top-1' : key === 'macro_f1' ? 'Macro F1' : key === 'top3' ? 'Top-3' : 'Top-5'}
+                </dt>
+                <dd className="text-xl font-semibold text-primary">{percentage(Number(value))}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <div className="overflow-hidden rounded-xl border border-line bg-white">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="font-semibold">
-              {modelName(active.architecture)}
+              {active.version === '3.0.0' ? 'Fusion MLP' : modelName(active.architecture)}
             </h2>
 
             <span className="flex items-center gap-1.5 text-xs text-primary">
@@ -130,6 +156,8 @@ export default function PerformancePage() {
           ))}
         </div>
       </div>
+
+      {active.version === "3.0.0" && <ClassMetrics />}
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <ModelComparison models={data.models} />
@@ -216,7 +244,7 @@ export default function PerformancePage() {
                 >
                   <td className="px-5 py-5 font-medium">
                     <div className="flex items-center gap-2">
-                      {modelName(model.architecture)}
+                      {model.version === '3.0.0' ? 'Fusion MLP' : modelName(model.architecture)}
 
                       {model.is_active && (
                         <span className="rounded bg-primary-soft px-2 py-1 text-[11px] text-primary">
@@ -280,7 +308,7 @@ export default function PerformancePage() {
               ? `Held-out Top-1 accuracy: ${percentage(
                   active.test_metrics.accuracy,
                 )}`
-              : 'Final held-out test evaluation pending.'}
+              : 'No test metrics registered for the active classifier.'}
           </p>
         </div>
       </section>

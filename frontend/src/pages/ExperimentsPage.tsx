@@ -122,7 +122,7 @@ export default function ExperimentsPage() {
         >
           {models.map(model => (
             <option key={model.id} value={model.id}>
-              {modelName(model.architecture)}
+              {model.version === '3.0.0' ? 'Fusion MLP' : modelName(model.architecture)}
             </option>
           ))}
         </select>
@@ -145,7 +145,7 @@ export default function ExperimentsPage() {
           <section className="rounded-xl border border-line bg-white">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
               <h2 className="font-semibold">
-                {modelName(experiment.architecture)}
+                {experiment.version === '3.0.0' ? 'Fusion MLP' : modelName(experiment.architecture)}
               </h2>
 
               <span className="font-mono text-xs text-muted">
