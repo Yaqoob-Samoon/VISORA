@@ -1,0 +1,105 @@
+/* VISORA • visual layer only. Unlayered to override Tailwind utilities. */
+:root {
+  --color-canvas:#f4f7f8;
+  --color-ink:#12262c;
+  --color-line:#dce5e7;
+  --color-secondary:#465c65;
+  --color-muted:#596d76;
+  --color-sidebar:#eaf1f2;
+  --color-primary:#067260;
+  --color-primary-hover:#02594c;
+  --color-primary-soft:#e0f5ee;
+  --color-success:#08684f;
+  --text-heading:clamp(1.5rem,2.15vw,2rem);
+  --panel-shadow:0 2px 4px #0d303206,0 9px 26px -17px #15364030;
+}
+body {background:var(--color-canvas);color:var(--color-ink)}
+h1.text-heading {letter-spacing:-.04em;font-weight:720;line-height:1.2}
+h2.font-semibold {letter-spacing:-.02em;font-weight:660}
+:is(aside,.bg-sidebar):has(nav), aside:has(a[href="/search"]) {
+  background:linear-gradient(160deg,#122f35,#0b1b25 74%);
+  color:#f5fffc;
+  border-color:#17383e;
+  --color-ink:#f5fffc;
+  --color-muted:#a1b7be;
+  --color-secondary:#c5d6da;
+  --color-line:#28434a;
+  --color-primary:#70ebc4;
+  --color-primary-soft:#184942;
+}
+aside:has(nav) nav :is(a,button) {border-radius:10px}
+aside nav a:hover {background:#ffffff10;color:white}
+aside nav a:is([aria-current="page"],.bg-primary-soft) {
+  color:#8bf8d5;background:#144840;box-shadow:inset 3px 0 #52dcb5;
+}
+aside:has(nav) :focus-visible {outline-color:#7ff4cb}
+header:has(input) {background:#fffffffa;box-shadow:0 2px 12px #10282c05}
+header input:not([type="file"]) {border-radius:12px;background:#f4f7f8}
+header input:focus {background:white;box-shadow:0 0 0 4px #0c977319}
+:is(button,a).bg-primary:not(.absolute) {
+  border-radius:10px;
+  background:linear-gradient(120deg,#067664,#056250);
+  box-shadow:0 3px 7px #04665820,inset 0 1px #ffffff20;
+  font-weight:600;
+}
+:is(button,a).bg-primary:not(.absolute):hover {background:#015749}
+section .rounded-xl.border.bg-white,section.rounded-xl.border.bg-white {
+  border-radius:17px;box-shadow:var(--panel-shadow);
+}
+section .aspect-video.overflow-hidden {border-radius:14px}
+section .rounded-xl.bg-black:has(video) {border-radius:17px;box-shadow:0 12px 26px -12px #122e4050}
+section .grid :is(a,button,.group):has(.aspect-video) .aspect-video {box-shadow:0 5px 13px #15364014}
+section .grid :is(a,button,.group):has(.aspect-video):hover .aspect-video {outline:2px solid #118270;outline-offset:2px}
+section .grid .tabular-nums.tracking-tight {color:#065e54;letter-spacing:-.045em}
+section thead.bg-canvas {background:#eff5f5}
+section table tr.hover\:bg-canvas:hover {background:#f0faf6}
+section:has(>h1 + p.break-words),section:has(>h1):has(video[data-moment]) {
+  position:relative;isolation:isolate; padding-top:28px;
+}
+section:has(>h1 + p.break-words)::before {
+  content:"";position:absolute;z-index:-1;inset:0 0 auto;height:100%;
+  max-height:130px;border-radius:18px;
+  background:var(--visora-art) right center / auto 100% no-repeat,linear-gradient(105deg,#112c36,#0c524b);
+}
+section:has(>h1 + p.break-words)>h1 {color:white;padding-inline:28px}
+section:has(>h1 + p.break-words)>p.break-words {
+  color:#b9f6e5;padding:0 28px 26px;margin-top:8px;font-size:1rem;
+  line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+section:has(>h1 + p.break-words)>p.mb-5 {margin:30px 0 16px;font-weight:550}
+section.text-center:has(h1.text-heading):has(button.rounded-full) {
+  background:white;border:1px solid var(--color-line);border-radius:22px;
+  padding:clamp(32px,6vw,76px) 24px;box-shadow:var(--panel-shadow);
+}
+article:has(video[data-moment]) {
+  padding:clamp(15px,2vw,26px);container-type:inline-size;
+}
+article:has(video[data-moment])>div:first-child {align-items:center;gap:clamp(18px,2vw,30px)}
+article:has(video[data-moment]) .aspect-video {width:39%;background:#0e1f28}
+article:has(video[data-moment]) h3 {font-size:1.24rem;font-weight:700;letter-spacing:-.025em}
+article:has(video[data-moment]) p.font-mono {
+  display:table;background:#e6f6f1;border-radius:7px;padding:4px 9px;
+  font-size:.83rem;font-weight:500;margin:8px 0;
+}
+article:has(video[data-moment]) p.text-secondary {line-height:1.65}
+article:has(video[data-moment])>div.mt-4 {margin-top:21px;border-top:1px solid #e4ebed;padding-top:19px}
+article:has(video[data-moment]) .relative.bg-neutral-200 {
+  background:#dfe9ea;border-radius:6px;height:16px;
+}
+article:has(video[data-moment]) .relative.bg-neutral-200 .bg-primary {
+  background:linear-gradient(90deg,#066b5c,#10957c);
+}
+article:has(video[data-moment]) .relative.bg-neutral-200 span[class*="bg-amber"] {
+  background:#ffd15e;box-shadow:0 0 0 1px #12263340;z-index:1;
+}
+article:has(video[data-moment]) .justify-between.text-xs {margin-top:8px;font-variant-numeric:tabular-nums}
+article:has(video[data-moment]) button:focus-visible {outline-offset:-3px;outline-color:#f9bd35}
+@container (width < 615px) {
+  article:has(video[data-moment])>div:first-child {flex-direction:column;align-items:stretch}
+  article:has(video[data-moment]) .aspect-video {width:100%}
+}
+@media(max-width:700px){
+  section:has(>h1 + p.break-words)::before {max-height:118px;background-position:70px center,center}
+  section:has(>h1 + p.break-words)>:is(h1,p.break-words) {padding-inline:18px}
+}
+:root {--visora-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22440%22%20height%3D%22130%22%20fill%3D%22none%22%20stroke%3D%22%2359ebbe%22%20stroke-opacity%3D%22.36%22%20stroke-width%3D%22.85%22%3E%3Cpath%20d%3D%22M0%20154%20C155%20145%20178%20-112%20280%2014%20S420%20106%20475%20-52%22/%3E%3Cpath%20d%3D%22M0%20155%20C155%20142%20178%20-107%20280%2017%20S420%20102%20475%20-49%22/%3E%3Cpath%20d%3D%22M0%20156%20C155%20139%20178%20-102%20280%2020%20S420%2098%20475%20-46%22/%3E%3Cpath%20d%3D%22M0%20157%20C155%20136%20178%20-97%20280%2023%20S420%2094%20475%20-43%22/%3E%3Cpath%20d%3D%22M0%20158%20C155%20133%20178%20-92%20280%2026%20S420%2090%20475%20-40%22/%3E%3Cpath%20d%3D%22M0%20159%20C155%20130%20178%20-87%20280%2029%20S420%2086%20475%20-37%22/%3E%3Cpath%20d%3D%22M0%20160%20C155%20127%20178%20-82%20280%2032%20S420%2082%20475%20-34%22/%3E%3Cpath%20d%3D%22M0%20161%20C155%20124%20178%20-77%20280%2035%20S420%2078%20475%20-31%22/%3E%3Cpath%20d%3D%22M0%20162%20C155%20121%20178%20-72%20280%2038%20S420%2074%20475%20-28%22/%3E%3Cpath%20d%3D%22M0%20163%20C155%20118%20178%20-67%20280%2041%20S420%2070%20475%20-25%22/%3E%3Cpath%20d%3D%22M0%20164%20C155%20115%20178%20-62%20280%2044%20S420%2066%20475%20-22%22/%3E%3Cpath%20d%3D%22M0%20165%20C155%20112%20178%20-57%20280%2047%20S420%2062%20475%20-19%22/%3E%3Cpath%20d%3D%22M0%20166%20C155%20109%20178%20-52%20280%2050%20S420%2058%20475%20-16%22/%3E%3Cpath%20d%3D%22M0%20167%20C155%20106%20178%20-47%20280%2053%20S420%2054%20475%20-13%22/%3E%3Cpath%20d%3D%22M0%20168%20C155%20103%20178%20-42%20280%2056%20S420%2050%20475%20-10%22/%3E%3Cpath%20d%3D%22M0%20169%20C155%20100%20178%20-37%20280%2059%20S420%2046%20475%20-7%22/%3E%3Cpath%20d%3D%22M0%20170%20C155%2097%20178%20-32%20280%2062%20S420%2042%20475%20-4%22/%3E%3Cpath%20d%3D%22M0%20171%20C155%2094%20178%20-27%20280%2065%20S420%2038%20475%20-1%22/%3E%3Cpath%20d%3D%22M0%20172%20C155%2091%20178%20-22%20280%2068%20S420%2034%20475%202%22/%3E%3Cpath%20d%3D%22M0%20173%20C155%2088%20178%20-17%20280%2071%20S420%2030%20475%205%22/%3E%3Cpath%20d%3D%22M0%20174%20C155%2085%20178%20-12%20280%2074%20S420%2026%20475%208%22/%3E%3Cpath%20d%3D%22M0%20175%20C155%2082%20178%20-7%20280%2077%20S420%2022%20475%2011%22/%3E%3Cpath%20d%3D%22M0%20176%20C155%2079%20178%20-2%20280%2080%20S420%2018%20475%2014%22/%3E%3Cpath%20d%3D%22M0%20177%20C155%2076%20178%203%20280%2083%20S420%2014%20475%2017%22/%3E%3Cpath%20d%3D%22M0%20178%20C155%2073%20178%208%20280%2086%20S420%2010%20475%2020%22/%3E%3Cpath%20d%3D%22M0%20179%20C155%2070%20178%2013%20280%2089%20S420%206%20475%2023%22/%3E%3Cpath%20d%3D%22M0%20180%20C155%2067%20178%2018%20280%2092%20S420%202%20475%2026%22/%3E%3Cpath%20d%3D%22M0%20181%20C155%2064%20178%2023%20280%2095%20S420%20-2%20475%2029%22/%3E%3Cpath%20d%3D%22M0%20182%20C155%2061%20178%2028%20280%2098%20S420%20-6%20475%2032%22/%3E%3Cpath%20d%3D%22M0%20183%20C155%2058%20178%2033%20280%20101%20S420%20-10%20475%2035%22/%3E%3Cpath%20d%3D%22M0%20184%20C155%2055%20178%2038%20280%20104%20S420%20-14%20475%2038%22/%3E%3C/svg%3E")}
