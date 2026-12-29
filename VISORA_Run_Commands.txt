@@ -1,0 +1,37 @@
+VISORA | Start the project on your Mac
+
+Make sure PostgreSQL is running. Open three Terminal tabs with Command + T.
+Paste each command block into its own tab and leave all three running.
+
+TERMINAL 1 — FRONTEND
+---------------------
+cd ~/Documents/VISORA &&
+npm run dev --prefix frontend
+
+
+TERMINAL 2 — BACKEND API
+------------------------
+cd ~/Documents/VISORA &&
+source .venv/bin/activate &&
+npm run dev --prefix backend
+
+
+TERMINAL 3 — ML WORKER
+----------------------
+cd ~/Documents/VISORA &&
+source .venv/bin/activate &&
+npm run worker --prefix backend
+
+
+OPEN VISORA
+-----------
+Once the API and worker are ready, open the Local URL shown in Terminal 1.
+Usually it is http://localhost:5173
+
+If another app is using port 5173, use the port printed by Vite.
+The worker processes uploaded videos using the trained model.
+You do not need to run training or reindex your library on startup.
+
+STOP VISORA
+-----------
+Press Control + C in each of the three tabs.
